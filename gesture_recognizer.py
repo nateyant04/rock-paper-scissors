@@ -48,6 +48,7 @@ def draw_landmarks(frame, result):
                 y = int(landmark.y * frame.shape[0])
                 cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
     return frame
+
 def is_one_finger_up(rf):
     if rf.hand_landmarks:
         hand = rf.hand_landmarks[0]
@@ -94,8 +95,7 @@ def is_index_finger_up(rf):
     return False
 
 
-def get_gesture_label(frame):
-    result = recognize_gesture(frame)
-    if result.gestures:
+def get_gesture_label(result):
+    if result.gestures and result.gestures[0]:
         return result.gestures[0][0].category_name
     return None

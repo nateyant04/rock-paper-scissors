@@ -23,9 +23,6 @@ def get_frame():
     return frame
 
 
-def release_camera():
-    camera.release()
-
 
 
 
